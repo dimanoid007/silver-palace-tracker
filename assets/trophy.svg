@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+  <defs>
+    <linearGradient id="a" x2="1" y2=".35">
+      <stop stop-color="#966337"/><stop offset=".22" stop-color="#f1cc86"/><stop offset=".39" stop-color="#ffedb2"/><stop offset=".65" stop-color="#d3a055"/><stop offset=".79" stop-color="#a97337"/><stop offset="1" stop-color="#f3d193"/>
+    </linearGradient>
+    <g id="leaves" fill="#dcb477">
+      <path d="M23 51Q7 46 3 25q3 19 20 24Z"/>
+      <path d="M5 32Q0 29 2 22q4 4 3 10m3 7Q2 38 1 32q5 1 7 7m5 6q-8 0-9-5 5 0 9 5m6 5q-7 3-10-2 4-2 10 2m-5-5q1-6-4-8 0 6 4 8m-6-7q3-5-1-9-2 4 1 9m11 10q0-5-4-7 0 4 4 7"/>
+    </g>
+  </defs>
+  <use href="#leaves"/><use href="#leaves" transform="translate(56) scale(-1 1)"/>
+  <path d="M15 11H7c0 11 4 15 13 17m21-17h8c0 11-4 15-13 17" stroke="#ecc47c" stroke-width="2.8" fill="none"/>
+  <path d="M14 9h28q-1 17-11 23-1 6 5 9v2H20v-2q6-3 5-9Q15 26 14 9m-2-5h32v3H12zm6 41h20v4H18z" fill="url(#a)"/>
+  <path d="m28 11 2.2 5 5.3 1-4 3.8 1 5.2-4.5-2.7-4.5 2.7 1-5.2-4-3.8 5.3-1Z" fill="#fff0b3" stroke="#b4813e" stroke-width=".75"/>
+  <path d="M18 45h20M16 10h24M24 32h8" stroke="#fce4a6"/>
+</svg>

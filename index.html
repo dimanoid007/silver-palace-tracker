@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101113">
+  <title>Silver Palace — Трекер достижений</title>
+  <link rel="icon" href="assets/crest.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="tracker.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-cup" viewBox="0 0 24 24">
+      <path d="M6 3h12v5c0 4.1-2.7 7-6 7s-6-2.9-6-7zM6 5H2v1c0 4 2.2 6 5.2 6M18 5h4v1c0 4-2.2 6-5.2 6M12 15v4m-5 2h10m-8 0 1-2h4l1 2"/>
+    </symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M5.5 4.5a1.5 1.5 0 0 1 1.5-1.5h10a1.5 1.5 0 0 1 1.5 1.5V21L12 16.5 5.5 21Z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M5 16v-6m7 6V3m7 13V7" stroke-width="2"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9.5 4 .5-2h4l.5 2 2.4 1.4 2.2-.5 2 3.5-1.5 1.8v3.6l1.5 1.8-2 3.5-2.2-.5-2.4 1.4-.5 2h-4l-.5-2-2.4-1.4-2.2.5-2-3.5 1.5-1.8v-3.6L2.9 8.4l2-3.5 2.2.5Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></symbol>
+    <symbol id="i-all" viewBox="0 0 24 24"><path d="m12 1.5 4 4-4 4-4-4zM5.5 8l4 4-4 4-4-4zm13 0 4 4-4 4-4-4zM12 14.5l4 4-4 4-4-4Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4.5 5 4 2 4.5v14c3-.5 7 0 10 1.5 3-1.5 7-2 10-1.5v-14C19 4 15 4.5 12 6v14M5.5 8l3 .5M5.5 11l3 .5M18.5 8l-3 .5M18.5 11l-3 .5"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3m-6-5-3 7-7 3 3-7zM10 10l4 4"/></symbol>
+    <symbol id="i-feather" viewBox="0 0 24 24"><path d="M3 22 17 7M6 19C5 9 10 3 22 2c-.3 3.5-1.6 7.5-3 9l-5 2h3c-3 4-7 5-11 6Z"/></symbol>
+    <symbol id="i-swords" viewBox="0 0 24 24"><path d="m3 3 4 1 11 12-2 2L4 7zm10.5 16.5 6-6M17 17l4 4M14.4 8.1 17 4l4-1-1 4-4 3.7M9 13l-3 3 2 2 3-3m-.5 4.5-6-6M7 17l-4 4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9.5" cy="8" r="4"/><path d="M2 20c0-4 3-6 7.5-6s7.5 2 7.5 6m-1-16c4 1 4 7 0 8m2 2q4 1.5 4 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" stroke-width="2.4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h3m4 0h11"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M6 20V4m-4 4 4-4 4 4m8-4v16m-4-4 4 4 4-4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12" stroke-width="2"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M10.5 5Q17 4 22 12q-1 2-3 4M6 6Q3 9 2 12q6 10 15 6M9 9a4 4 0 0 0 6 6"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 3h16v13l-5 5H4zm11 18v-5h5M8 8h8m-8 4h6"/></symbol>
+    <symbol id="i-clear" viewBox="0 0 24 24"><path d="M4 4v6h6m-6 0a8.5 8.5 0 1 1 0 5"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#achievements" aria-label="Silver Palace — на главную">
+        <img src="assets/crest.svg" width="48" height="50" alt="">
+        <span>Silver Palace</span>
+      </a>
+      <nav aria-label="Разделы трекера">
+        <a href="#achievements" aria-current="page"><svg class="icon"><use href="#i-cup"/></svg>Достижения</a>
+        <a href="#favorites"><svg class="icon"><use href="#i-bookmark"/></svg>Избранное</a>
+        <a href="#stats"><svg class="icon"><use href="#i-chart"/></svg>Статистика</a>
+      </nav>
+      <div class="utilities">
+        <button class="export-btn" data-action="export" title="Экспортировать прогресс в JSON" aria-label="Экспортировать прогресс">
+          <svg class="icon"><use href="#i-download"/></svg><span>Экспорт</span>
+        </button>
+        <button class="plain settings" data-action="settings" title="Настройки и импорт" aria-label="Настройки и импорт">
+          <svg class="icon"><use href="#i-settings"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap hero-inner">
+        <h1>Трекер достижений</h1>
+        <div class="progress-block">
+          <div class="totals">
+            <div class="summary">
+              <img src="assets/trophy.svg" alt="" width="45" height="46">
+              <div><div class="metric" id="achieved"></div><span>Выполнено</span></div>
+            </div>
+            <div class="summary">
+              <img src="assets/crystal.svg" width="36" height="42" alt="">
+              <div><div class="metric" id="earned"></div><span>Кристаллы реактора</span></div>
+            </div>
+          </div>
+          <div class="meter-row">
+            <div class="meter" role="progressbar" aria-label="Общий прогресс" aria-valuemin="0">
+              <div id="fill"></div>
+            </div>
+            <span id="percent"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="storage-warning" class="wrap warning" role="alert" hidden>Браузер не смог сохранить изменения. Экспортируйте прогресс перед закрытием страницы.</div>
+    <div class="wrap layout" id="workspace">
+      <aside id="filters" aria-label="Категории и редкость"></aside>
+      <div class="results">
+        <div class="toolbar">
+          <label class="search">
+            <svg class="icon"><use href="#i-search"/></svg>
+            <input id="query" type="search" autocomplete="off" placeholder="Поиск достижений..." aria-label="Поиск достижений">
+            <kbd>/</kbd>
+            <button type="button" class="plain" id="clear" aria-label="Очистить поиск" hidden><svg class="icon"><use href="#i-close"/></svg></button>
+          </label>
+          <button class="control mobile-filter" data-action="filters" aria-label="Категории и редкость"><svg class="icon"><use href="#i-filter"/></svg>Фильтры</button>
+          <div class="dropdown" id="status"></div>
+          <div class="dropdown" id="sort"></div>
+          <div class="views" role="group" aria-label="Отображение">
+            <button data-view="list" aria-label="Список" title="Список"><svg class="icon"><use href="#i-list"/></svg></button>
+            <button data-view="grid" aria-label="Сетка" title="Сетка"><svg class="icon"><use href="#i-grid"/></svg></button>
+          </div>
+        </div>
+        <div id="context"></div>
+        <div id="items"></div>
+      </div>
+    </div>
+    <section class="wrap" id="stats" hidden></section>
+  </main>
+  <footer class="wrap">
+    <span>Silver Palace · Версия 1.0</span>
+    <button class="link" data-action="info">О трекере и данных</button>
+  </footer>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <input type="file" id="upload" accept=".json,application/json" hidden>
+  <div id="toast" role="status" hidden></div>
+  <noscript>Для работы трекера включите JavaScript в браузере.</noscript>
+</body>
+</html>
