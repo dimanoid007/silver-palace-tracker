@@ -4,15 +4,15 @@
 const categories = [
   ['Все достижения', 'all'],
   ['Путь героя', 'book'],
-  ['Исследование мира', 'compass'],
-  ['Побочные истории', 'feather'],
-  ['Сражения', 'swords'],
-  ['Персонажи', 'users']
+  ['Мироустройство', 'compass'],
+  ['Воспоминания и интерлюдии', 'feather'],
+  ['Драматический конфликт', 'swords'],
+  ['Истории персонажей', 'users']
 ]
 const tiers = { 5: 'Бронза', 10: 'Серебро', 20: 'Золото' }
 const achievements = catalog.flatMap(({category, section, items}, group) =>
-  items.map(([id, reward, art, hidden, title, condition, english, target]) => ({
-    id, reward, art, hidden, title, condition, english, target, category, section, group
+  items.map(([id, reward, art, hidden, title, condition, english, target, aliases]) => ({
+    id, reward, art, hidden, title, condition, english, target, aliases, category, section, group
   }))
 )
 const byId = new Map(achievements.map(a => [a.id, a]))
@@ -95,7 +95,7 @@ function getResults(pool, filters, data) {
     if (status === 'secret' && !a.hidden) return false
     if (status === 'notes' && !data.notes[a.id]?.trim()) return false
     if (!query) return true
-    const haystack = normalize([a.title, a.english, a.condition, a.section,
+    const haystack = normalize([a.title, a.english, a.aliases, a.condition, a.section,
       categories[a.category][0], data.notes[a.id], a.id].join(' '))
     return words.every(w => haystack.includes(w))
   })

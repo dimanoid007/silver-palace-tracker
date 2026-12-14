@@ -6,6 +6,7 @@ const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}
 const crystal = '<img src="assets/crystal.svg" alt="" width="21" height="23">'
 const num = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f')
 const date = t => new Date(t).toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'})
+const russianCatalog = 'https://silverpalace.life/ru/database/achievements/'
 const percentage = (n, total) => (total ? +(n * 100 / total).toFixed(1) : 0).toLocaleString('ru-RU') + '%'
 const title = a => data.settings.english ? a.english : a.title
 const stat = (n, max) => `<b>${num(n)}</b><span>/</span>${num(max)}`
@@ -293,7 +294,9 @@ function showDetails(a) {
     <div><p>${data.settings.english ? a.title : a.english}</p>
     <span>${categories[a.category][0]} · ${a.section}</span></div></div>
     <div class="detail-reward"><i class="medal rank-${a.reward}"></i>${tiers[a.reward]}${a.hidden ? ' · Скрытое' : ''}<span class="reward">${crystal}${a.reward}</span></div>
-    <p class="task">${a.condition}</p>
+    <p class="task">${a.condition}<br>
+      <a class="link" href="${russianCatalog}#achievement-${a.id}" target="_blank" rel="noopener noreferrer">Полное описание в базе ↗</a>
+    </p>
     ${counter(a)}
     <label class="note">Заметка<textarea id="note" data-id="${a.id}" rows="3" maxlength="1000" placeholder="Например, где продолжить поиски"></textarea></label>
     <div class="detail-actions">${detailActions(a)}</div>`)
@@ -325,8 +328,8 @@ function showInfo() {
   openModal('О трекере', `<div class="about">
     <p>Неофициальный трекер для Silver Palace. Отмечайте достижения вручную кружком справа. Закладка добавляет в избранное. Нажмите на название, чтобы записать заметку.</p>
     <p>В каталоге 265 достижений версии 1.0. Награды за отмеченные достижения суммируются автоматически. Связи с игровым аккаунтом нет.</p>
-    <p>Основа каталога — данные клиента 1.0.0.20 на <a class="link" href="https://silverpalace.life/database/achievements/" target="_blank" rel="noopener noreferrer">Silver Palace Fan Site</a>. Награды и скрытые условия сверены с <a class="link" href="https://silverpalacewikivietnam.com/en/achievements" target="_blank" rel="noopener noreferrer">Silver Palace Wiki Vietnam</a>.</p>
-    <p>Русские названия и формулировки неофициальные. Поиск работает и по английским названиям.</p>
+    <p>Русские названия взяты из <a class="link" href="${russianCatalog}" target="_blank" rel="noopener noreferrer">каталога Silver Palace Fan Site</a>. По данным сайта, они извлечены из клиента 1.0.0.20. Условия сокращены для трекера. Награды и скрытые достижения сверены с <a class="link" href="https://silverpalacewikivietnam.com/en/achievements" target="_blank" rel="noopener noreferrer">Silver Palace Wiki Vietnam</a>.</p>
+    <p>Поиск также находит достижения по прежним русским и английским названиям.</p>
     <button class="button" data-action="settings">${icon('settings')} Настройки</button></div>`)
 }
 
